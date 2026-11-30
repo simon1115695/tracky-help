@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0}
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
 /* Layout: single column help desk — short intro, suggested chips, chat thread, sticky composer */
 :root{
   --bg:#f3f8f6; --surface:#ffffff; --fg:#14231e; --muted:#5b6f68; --line:#d6e5df;
@@ -78,7 +78,7 @@ form{position:sticky;bottom:0;display:flex;gap:8px;background:var(--bg);padding-
     <label for="q" class="fine" hidden>Your question</label>
     <input type="file" id="file" accept="image/*" hidden>
     <button type="button" id="pick" aria-label="Attach a screenshot" title="Attach a screenshot">📎</button>
-    <input id="q" autocomplete="off" placeholder="Type a question or attach a screenshot…" maxlength="500">
+    <input id="q" autocomplete="off" placeholder="Ask a question…" maxlength="500">
     <button id="send" type="submit">Ask</button>
   </form>
   <p class="fine">Stuck on a screen? Tap 📎 to send a screenshot. Hide card numbers first. Answers are written by AI and can be wrong. For account or payment problems, contact the developer through the App Store or Google Play listing.</p>
