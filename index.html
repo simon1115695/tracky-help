@@ -36,7 +36,7 @@ h1{font-family:var(--display);font-weight:800;font-size:1.9rem;margin:0;text-wra
 .bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
 .bot.note{color:var(--muted)}
 form{position:sticky;bottom:0;display:flex;gap:8px;background:var(--bg);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
-#q{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+#q{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
 #q:focus{outline:2px solid var(--accent);outline-offset:1px}
 #send{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:0 18px;cursor:pointer}
 #send:disabled{opacity:.5;cursor:default}
@@ -89,6 +89,16 @@ function add(cls, text){
   return d;
 }
 
+function setRich(el, text){
+  // Show **bold** from the answer as real bold, everything else as plain text (no HTML from the answer).
+  el.textContent = '';
+  text.split(/(\*\*[^*]+\*\*)/g).forEach(part => {
+    if(part.startsWith('**') && part.endsWith('**') && part.length > 4){
+      const b = document.createElement('strong'); b.textContent = part.slice(2, -2); el.appendChild(b);
+    } else if(part){ el.appendChild(document.createTextNode(part)); }
+  });
+}
+
 async function ask(text){
   text = text.trim();
   if(!text) return;
@@ -101,7 +111,7 @@ async function ask(text){
     const r = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({messages: history.slice(-8)})});
     const data = await r.json().catch(() => ({}));
     if(!r.ok) throw data;
-    out.textContent = data.text;
+    setRich(out, data.text);
     history.push({role:'assistant', content:data.text});
   }catch(e){
     history.pop();
